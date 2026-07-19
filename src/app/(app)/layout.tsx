@@ -21,7 +21,7 @@ export default async function AppLayout({
     <div className="flex min-h-screen bg-neutral-50">
       <AppNav userName={user.name} isAdmin={isAdmin} />
 
-      <div className="flex-1 pb-16 md:pb-0">
+      <div className="min-w-0 flex-1 pb-16 md:pb-0">
         {/* Mobile top bar (admin settings only, since it's low-frequency) */}
         {isAdmin && (
           <div className="flex items-center justify-end border-b border-neutral-200 bg-white px-4 py-3 md:hidden">
@@ -30,7 +30,7 @@ export default async function AppLayout({
             </Link>
           </div>
         )}
-        <main className="mx-auto max-w-7xl px-4 py-6 md:px-8">{children}</main>
+        <main className="mx-auto max-w-7xl min-w-0 px-4 py-6 md:px-8">{children}</main>
       </div>
     </div>
   );

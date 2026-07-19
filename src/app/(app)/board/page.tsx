@@ -12,7 +12,7 @@ export default async function BoardPage() {
   ]);
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full min-w-0 flex-col">
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-lg font-semibold text-neutral-900">Kanban Board</h1>
       </div>

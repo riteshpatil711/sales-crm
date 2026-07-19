@@ -173,3 +173,15 @@ create policy users_write_admin on public.users for update
   using (public.current_role() = 'admin');
 create policy users_insert_admin on public.users for insert
   with check (public.current_role() = 'admin' or auth.uid() = id);
+
+-- ── Base grants ──────────────────────────────────────────────────────
+-- RLS policies only filter rows; Postgres still requires the underlying
+-- table-level GRANT before the `authenticated` role can touch a table at
+-- all. Tables created via raw SQL (as opposed to the Table Editor UI)
+-- don't get this automatically, which is easy to miss.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on
+  public.users, public.leads, public.lead_activities, public.daily_activity, public.settings
+  to authenticated;
+grant select on public.lead_last_touch to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
